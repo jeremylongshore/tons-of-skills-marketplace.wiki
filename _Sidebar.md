@@ -1,5 +1,9 @@
 **[Home](Home)**
 
+**[SKILL.md Specification](SKILL-md-Specification)**
+**[Skill Template](Skill-Template)**
+**[Skill Creator](Skill-Creator)**
+
 ---
 
 ### Getting Started
@@ -16,7 +20,6 @@
 - [Troubleshooting](Troubleshooting)
 
 ### Building Skills & Plugins
-- [SKILL.md Specification](SKILL-md-Specification)
 - [Plugin Structure](Plugin-Structure)
 - [Frontmatter Reference](Frontmatter-Reference)
 - [Tool Permissions Guide](Tool-Permissions-Guide)
