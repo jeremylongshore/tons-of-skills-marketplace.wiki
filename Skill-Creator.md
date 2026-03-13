@@ -2,7 +2,9 @@
 
 The `/skill-creator` skill is a meta-skill for building, validating, and optimizing agent skills. It supports two modes: **create** new skills from scratch with full validation, or **grade/audit** existing skills with actionable fix suggestions.
 
-> `/skill-creator` v6.0.0 — Jeremy Longshore, Intent Solutions
+> `/skill-creator` v5.0.0 — Jeremy Longshore, Intent Solutions
+>
+> [Complete source (gist)](https://gist.github.com/jeremylongshore/a99ab0e370347c432a36b2c247e1275a)
 
 ---
 
@@ -12,32 +14,20 @@ The `/skill-creator` skill is a meta-skill for building, validating, and optimiz
 2. [Mode Detection](#mode-detection)
 3. [Create Workflow (Steps 1-10)](#create-workflow)
 4. [Validation Workflow (Steps V1-V5)](#validation-workflow)
-5. [Description Optimization](#description-optimization)
-6. [Evaluation-Driven Development](#evaluation-driven-development)
-7. [Running and Evaluating Test Cases](#running-and-evaluating-test-cases)
-8. [Improving the Skill](#improving-the-skill)
-9. [Description Optimization (Automated)](#description-optimization-automated)
-10. [Advanced: Blind Comparison](#advanced-blind-comparison)
-11. [Packaging](#packaging)
-12. [Platform-Specific Notes](#platform-specific-notes)
-13. [Degrees of Freedom](#degrees-of-freedom)
-14. [Writing Style](#writing-style)
-15. [Examples](#examples)
-
----
-
-## What's New in v6.0
-
-v6.0 merges the best of Anthropic's official `skill-creator` (from [`anthropics/skills`](https://github.com/anthropics/skills)) with Intent Solutions' spec-driven approach. Key additions:
-
-- **Empirical eval infrastructure** — subagent-based testing with interactive HTML viewer
-- **Benchmark aggregation** — quantitative pass rate, timing, and token comparisons
-- **Automated description optimization** — `run_loop.py` with train/test split to prevent overfitting
-- **Blind A/B comparison** — independent grader and analyzer agents
-- **Packaging** — `.skill` zip distribution format
-- **Platform adaptations** — Claude Code, Claude.ai, and Cowork environments
-
-Sources: [AgentSkills.io 2026 spec](https://agentskills.io), [Anthropic's published skill documentation](https://docs.anthropic.com), [`anthropics/skills` repo](https://github.com/anthropics/skills).
+5. [100-Point Rubric Quick Reference](#100-point-rubric-quick-reference)
+6. [Description Optimization](#description-optimization)
+7. [Evaluation-Driven Development](#evaluation-driven-development)
+8. [Running and Evaluating Test Cases](#running-and-evaluating-test-cases)
+9. [Improving the Skill](#improving-the-skill)
+10. [Description Optimization (Automated)](#description-optimization-automated)
+11. [Advanced: Blind Comparison](#advanced-blind-comparison)
+12. [Packaging](#packaging)
+13. [Platform-Specific Notes](#platform-specific-notes)
+14. [Degrees of Freedom](#degrees-of-freedom)
+15. [Writing Style](#writing-style)
+16. [Reference Files](#reference-files)
+17. [Scripts](#scripts)
+18. [Examples](#examples)
 
 ---
 
@@ -212,6 +202,60 @@ If you say "fix it", the skill-creator applies improvements:
 
 ---
 
+## 100-Point Rubric Quick Reference
+
+### Pillar 1: Progressive Disclosure (30 pts)
+
+| Sub-criterion | Points | Criteria |
+|--------------|--------|----------|
+| Token Economy | 10 | <=150 lines: 10 pts, 151-300: 7, 301-500: 4, >500: 0 |
+| Layered Structure | 10 | Has `references/` with markdown: 10, skill <=100 lines (no refs needed): 8 |
+| Reference Depth | 5 | Flat references (no nested subdirs): 5 |
+| Navigation Signals | 5 | Short file (<=100 lines) OR has TOC/anchors: 5 |
+
+### Pillar 2: Ease of Use (25 pts)
+
+| Sub-criterion | Points | Criteria |
+|--------------|--------|----------|
+| Metadata Quality | 10 | name (+2), description >=50 chars (+3), version (+2), allowed-tools (+2), author w/ email (+1) |
+| Discoverability | 6 | "Use when" (+3), "Trigger with" (+3) |
+| Terminology | 4 | Name matches folder (-2 penalty), consistent casing (-1 penalty) |
+| Workflow Clarity | 5 | Numbered steps (+3), >=5 section headers (+2) |
+
+### Pillar 3: Utility (20 pts)
+
+| Sub-criterion | Points | Criteria |
+|--------------|--------|----------|
+| Problem Solving | 8 | Overview >50 chars (+4), Prerequisites (+2), Output (+2) |
+| Degrees of Freedom | 5 | Options/config (+2), alternatives (+2), extensibility (+1) |
+| Feedback Loops | 4 | Error Handling section (+2), validation/verification (+1), troubleshooting (+1) |
+| Examples | 3 | Examples section (+2), >=2 code blocks (+1) |
+
+### Pillar 4: Spec Compliance (15 pts)
+
+| Sub-criterion | Points | Criteria |
+|--------------|--------|----------|
+| Frontmatter | 5 | Baseline 5, -1 per missing required field |
+| Name Conventions | 4 | Kebab-case, <=64 chars, matches folder |
+| Description Quality | 4 | 50-1024 chars, third person, no I/you |
+| Optional Fields | 2 | Valid model value |
+
+### Pillar 5: Writing Style (10 pts)
+
+| Sub-criterion | Points | Criteria |
+|--------------|--------|----------|
+| Voice & Tense | 4 | Imperative verbs in numbered steps |
+| Objectivity | 3 | No "you should/can/will" or "I can/will" |
+| Conciseness | 3 | <2000 words, <400 lines |
+
+### Modifiers (+/-5 pts)
+
+**Bonuses:** Gerund name (+1), >=7 headers (+1), >=3 labeled examples (+2), resources with links (+1)
+
+**Penalties:** First/second person in description (-2), long file without TOC (-2), XML tags in body (-1)
+
+---
+
 ## Description Optimization
 
 The description field is the primary triggering mechanism. Skills frequently undertrigger because descriptions are too passive.
@@ -260,8 +304,6 @@ Generalize from the feedback. The goal is skills that work across many prompts, 
 
 ## Running and Evaluating Test Cases
 
-*New in v6.0 — ported from Anthropic's official eval infrastructure.*
-
 The empirical eval workflow uses subagent-based testing with an interactive HTML viewer for human review. Results are organized in `<skill-name>-workspace/iteration-N/eval-ID/` directories.
 
 ### Workflow Summary
@@ -269,7 +311,7 @@ The empirical eval workflow uses subagent-based testing with an interactive HTML
 1. **Spawn all runs** — For each test case, launch with-skill and baseline subagents in parallel
 2. **Draft assertions** — While runs are in progress, draft objectively verifiable assertions
 3. **Capture timing** — Save `timing.json` with `total_tokens` and `duration_ms` from task notifications
-4. **Grade and aggregate** — Run grader agent, then `aggregate_benchmark.py` to produce `benchmark.json` with pass_rate, time, and tokens (mean ± stddev)
+4. **Grade and aggregate** — Run grader agent, then `aggregate_benchmark.py` to produce `benchmark.json` with pass_rate, time, and tokens (mean +/- stddev)
 5. **Launch viewer** — `eval-viewer/generate_review.py` serves an interactive HTML page with Outputs tab (per-test feedback) and Benchmark tab (quantitative comparison)
 6. **Read feedback** — User submits `feedback.json`; empty feedback means "looks good"
 
@@ -288,8 +330,6 @@ The grader (`agents/grader.md`) evaluates each assertion against outputs with st
 ---
 
 ## Improving the Skill
-
-*New in v6.0 — iteration loop based on Anthropic's empirical approach.*
 
 After running test cases and collecting feedback:
 
@@ -313,8 +353,6 @@ Stop when: user is happy, feedback is all empty, or progress plateaus.
 ---
 
 ## Description Optimization (Automated)
-
-*New in v6.0 — automated trigger accuracy tuning via `run_loop.py`.*
 
 ### Pipeline
 
@@ -344,8 +382,6 @@ Stop when: user is happy, feedback is all empty, or progress plateaus.
 
 ## Advanced: Blind Comparison
 
-*New in v6.0 — A/B testing between skill versions.*
-
 For rigorous comparison between two skill versions:
 
 1. **Comparator agent** (`agents/comparator.md`) — gives two outputs to an independent agent without revealing which is which. Generates a rubric, scores both, determines winner.
@@ -357,8 +393,6 @@ This is optional — most users won't need it. The human review loop is usually 
 
 ## Packaging
 
-*New in v6.0 — distributable `.skill` file packaging.*
-
 ```bash
 python -m scripts.package_skill <path/to/skill-folder> [output-directory]
 ```
@@ -368,8 +402,6 @@ Validates the skill first, then creates a zip archive excluding `__pycache__`, `
 ---
 
 ## Platform-Specific Notes
-
-*New in v6.0 — adaptations for different environments.*
 
 ### Claude Code
 Full workflow supported — subagents, eval viewer, description optimization, packaging.
@@ -413,6 +445,39 @@ Over-constraining wastes tokens and fights Claude's capabilities. Explain the **
 
 ---
 
+## Reference Files
+
+Located in `references/` within the skill-creator plugin:
+
+| File | Description |
+|------|-------------|
+| `advanced-eval-workflow.md` | Full eval infrastructure: Steps E1-E5, iteration loop, description optimization pipeline, blind comparison, packaging, platform-specific notes |
+| `frontmatter-spec.md` | Complete YAML frontmatter field reference with types, formats, constraints, and validation rules |
+| `validation-rules.md` | Detailed sub-criteria for the 100-point grading rubric across all 5 pillars |
+| `workflows.md` | Six workflow patterns (Sequential, Conditional, Wizard, Plan-Validate-Execute, Feedback Loop, Search-Analyze-Report) with when-to-use guidance |
+| `output-patterns.md` | Five output format patterns (Strict Template, Flexible Template, Examples-Driven, Visual/HTML, Structured Data) |
+| `schemas.md` | JSON schemas for evals.json, history.json, grading.json, metrics.json, timing.json, benchmark.json, comparison.json, analysis.json |
+
+---
+
+## Scripts
+
+Located in `scripts/` within the skill-creator plugin:
+
+| Script | Description |
+|--------|-------------|
+| `validate-skill.py` | Wrapper around the main validator with `--grade` flag for single-file validation |
+| `quick_validate.py` | Lightweight standalone validation (frontmatter, naming, description checks) |
+| `aggregate_benchmark.py` | Reads `grading.json` files from run directories and produces `benchmark.json` with mean/stddev/min/max stats |
+| `run_eval.py` | Tests whether a skill's description causes Claude to trigger for a set of queries using `claude -p` |
+| `run_loop.py` | Combines `run_eval.py` and `improve_description.py` in a loop with train/test split (60/40) |
+| `improve_description.py` | Uses `claude -p` to generate improved descriptions based on eval failures |
+| `generate_report.py` | Generates visual HTML reports from `run_loop.py` output showing each description attempt with pass/fail per query |
+| `package_skill.py` | Creates distributable `.skill` zip files after validation |
+| `utils.py` | Shared utilities (`parse_skill_md` for frontmatter extraction) |
+
+---
+
 ## Examples
 
 ### Simple Skill
@@ -422,9 +487,9 @@ User: Create a skill called "code-review" that reviews code quality
 
 Creates:
 ~/.claude/skills/code-review/
-├── SKILL.md
-└── evals/
-    └── evals.json
++-- SKILL.md
++-- evals/
+    +-- evals.json
 
 Frontmatter:
 ---
@@ -448,15 +513,15 @@ User: Create a skill that generates release notes from git history
 
 Creates:
 ~/.claude/skills/generating-release-notes/
-├── SKILL.md              (argument-hint: "[version-tag]")
-├── scripts/
-│   └── parse-commits.py
-├── references/
-│   └── commit-conventions.md
-├── templates/
-│   └── release-template.md
-└── evals/
-    └── evals.json
++-- SKILL.md              (argument-hint: "[version-tag]")
++-- scripts/
+|   +-- parse-commits.py
++-- references/
+|   +-- commit-conventions.md
++-- templates/
+|   +-- release-template.md
++-- evals/
+    +-- evals.json
 
 Uses $ARGUMENTS[0] for version tag.
 Uses context: fork for isolated execution.
@@ -475,7 +540,7 @@ Output:
     - Add ## Prerequisites section (+2 pts)
 ```
 
-### Eval-Driven Development (v6.0)
+### Eval-Driven Development
 
 ```
 User: /skill-creator create a data-cleaning skill, then test it
@@ -490,43 +555,41 @@ Creates skill, then:
 
 ---
 
-## Skill File Structure (v6.0)
+## Skill File Structure
 
 ```
 ~/.claude/skills/skill-creator/
-├── SKILL.md                        # Core skill definition (510 lines)
-├── scripts/
-│   ├── validate-skill.py           # 100-point rubric grading
-│   ├── quick_validate.py           # Lightweight validation
-│   ├── aggregate_benchmark.py      # Benchmark stats aggregation
-│   ├── run_eval.py                 # Trigger accuracy testing
-│   ├── run_loop.py                 # Description optimization loop
-│   ├── improve_description.py      # LLM-powered description rewriting
-│   ├── generate_report.py          # HTML report generation
-│   ├── package_skill.py            # .skill zip packaging
-│   └── utils.py                    # Shared utilities
-├── references/
-│   ├── source-of-truth.md          # Canonical spec
-│   ├── frontmatter-spec.md         # Field reference
-│   ├── validation-rules.md         # 100-point rubric details
-│   ├── workflows.md                # Workflow patterns
-│   ├── output-patterns.md          # Output format catalog
-│   ├── anthropic-comparison.md     # Gap analysis
-│   ├── schemas.md                  # JSON schemas (evals, grading, benchmarks)
-│   └── advanced-eval-workflow.md   # Full eval, iteration, optimization details
-├── agents/
-│   ├── grader.md                   # Assertion evaluation agent
-│   ├── comparator.md               # Blind A/B comparison agent
-│   └── analyzer.md                 # Benchmark analysis agent
-├── eval-viewer/
-│   ├── generate_review.py          # Interactive review server
-│   └── viewer.html                 # HTML viewer (45KB)
-├── assets/
-│   └── eval_review.html            # Trigger eval set editor
-└── templates/
-    └── skill-template.md           # SKILL.md skeleton
++-- SKILL.md                        # Core skill definition (510 lines)
++-- scripts/
+|   +-- validate-skill.py           # 100-point rubric grading
+|   +-- quick_validate.py           # Lightweight validation
+|   +-- aggregate_benchmark.py      # Benchmark stats aggregation
+|   +-- run_eval.py                 # Trigger accuracy testing
+|   +-- run_loop.py                 # Description optimization loop
+|   +-- improve_description.py      # LLM-powered description rewriting
+|   +-- generate_report.py          # HTML report generation
+|   +-- package_skill.py            # .skill zip packaging
+|   +-- utils.py                    # Shared utilities
++-- references/
+|   +-- frontmatter-spec.md         # Field reference
+|   +-- validation-rules.md         # 100-point rubric details
+|   +-- workflows.md                # Workflow patterns
+|   +-- output-patterns.md          # Output format catalog
+|   +-- schemas.md                  # JSON schemas (evals, grading, benchmarks)
+|   +-- advanced-eval-workflow.md   # Full eval, iteration, optimization details
++-- agents/
+|   +-- grader.md                   # Assertion evaluation agent
+|   +-- comparator.md               # Blind A/B comparison agent
+|   +-- analyzer.md                 # Benchmark analysis agent
++-- eval-viewer/
+|   +-- generate_review.py          # Interactive review server
+|   +-- viewer.html                 # HTML viewer (45KB)
++-- assets/
+|   +-- eval_review.html            # Trigger eval set editor
++-- templates/
+    +-- skill-template.md           # SKILL.md skeleton
 ```
 
 ---
 
-*See [SKILL.md Specification](SKILL-md-Specification) for the full standard | [Skill Template](Skill-Template) for the copy-paste skeleton*
+*See [SKILL.md Specification](SKILL-md-Specification) for the full standard | [Skill Template](Skill-Template) for the copy-paste skeleton | [Complete source (gist)](https://gist.github.com/jeremylongshore/a99ab0e370347c432a36b2c247e1275a)*
