@@ -2,7 +2,7 @@
 
 The `/skill-creator` skill is a meta-skill for building, validating, and optimizing agent skills. It supports two modes: **create** new skills from scratch with full validation, or **grade/audit** existing skills with actionable fix suggestions.
 
-> `/skill-creator` v5.0.0 — Jeremy Longshore, Intent Solutions
+> `/skill-creator` v6.0.0 — Jeremy Longshore, Intent Solutions
 
 ---
 
@@ -14,9 +14,30 @@ The `/skill-creator` skill is a meta-skill for building, validating, and optimiz
 4. [Validation Workflow (Steps V1-V5)](#validation-workflow)
 5. [Description Optimization](#description-optimization)
 6. [Evaluation-Driven Development](#evaluation-driven-development)
-7. [Degrees of Freedom](#degrees-of-freedom)
-8. [Writing Style](#writing-style)
-9. [Examples](#examples)
+7. [Running and Evaluating Test Cases](#running-and-evaluating-test-cases)
+8. [Improving the Skill](#improving-the-skill)
+9. [Description Optimization (Automated)](#description-optimization-automated)
+10. [Advanced: Blind Comparison](#advanced-blind-comparison)
+11. [Packaging](#packaging)
+12. [Platform-Specific Notes](#platform-specific-notes)
+13. [Degrees of Freedom](#degrees-of-freedom)
+14. [Writing Style](#writing-style)
+15. [Examples](#examples)
+
+---
+
+## What's New in v6.0
+
+v6.0 merges the best of Anthropic's official `skill-creator` (from [`anthropics/skills`](https://github.com/anthropics/skills)) with Intent Solutions' spec-driven approach. Key additions:
+
+- **Empirical eval infrastructure** — subagent-based testing with interactive HTML viewer
+- **Benchmark aggregation** — quantitative pass rate, timing, and token comparisons
+- **Automated description optimization** — `run_loop.py` with train/test split to prevent overfitting
+- **Blind A/B comparison** — independent grader and analyzer agents
+- **Packaging** — `.skill` zip distribution format
+- **Platform adaptations** — Claude Code, Claude.ai, and Cowork environments
+
+Sources: [AgentSkills.io 2026 spec](https://agentskills.io), [Anthropic's published skill documentation](https://docs.anthropic.com), [`anthropics/skills` repo](https://github.com/anthropics/skills).
 
 ---
 
@@ -237,6 +258,137 @@ Generalize from the feedback. The goal is skills that work across many prompts, 
 
 ---
 
+## Running and Evaluating Test Cases
+
+*New in v6.0 — ported from Anthropic's official eval infrastructure.*
+
+The empirical eval workflow uses subagent-based testing with an interactive HTML viewer for human review. Results are organized in `<skill-name>-workspace/iteration-N/eval-ID/` directories.
+
+### Workflow Summary
+
+1. **Spawn all runs** — For each test case, launch with-skill and baseline subagents in parallel
+2. **Draft assertions** — While runs are in progress, draft objectively verifiable assertions
+3. **Capture timing** — Save `timing.json` with `total_tokens` and `duration_ms` from task notifications
+4. **Grade and aggregate** — Run grader agent, then `aggregate_benchmark.py` to produce `benchmark.json` with pass_rate, time, and tokens (mean ± stddev)
+5. **Launch viewer** — `eval-viewer/generate_review.py` serves an interactive HTML page with Outputs tab (per-test feedback) and Benchmark tab (quantitative comparison)
+6. **Read feedback** — User submits `feedback.json`; empty feedback means "looks good"
+
+### The Eval Viewer
+
+The interactive HTML viewer (`eval-viewer/viewer.html`) shows:
+- **Outputs tab**: one test case at a time with prompt, outputs, previous iteration outputs (collapsed), formal grades, and feedback textboxes
+- **Benchmark tab**: stats summary with pass rates, timing, and token usage per configuration
+- Navigation via prev/next buttons or arrow keys
+- Static HTML mode for headless/Cowork environments (`--static <output_path>`)
+
+### Grader Agent
+
+The grader (`agents/grader.md`) evaluates each assertion against outputs with structured evidence. Uses fields `text`, `passed`, and `evidence` in `grading.json`. Programmatically checkable assertions are verified via scripts.
+
+---
+
+## Improving the Skill
+
+*New in v6.0 — iteration loop based on Anthropic's empirical approach.*
+
+After running test cases and collecting feedback:
+
+### Key Principles
+
+1. **Generalize from feedback** — Don't overfit to test examples. Generalize failures to broader categories of user intent. Try different metaphors/patterns rather than fiddly changes.
+2. **Keep the prompt lean** — Remove instructions that aren't pulling their weight. Read transcripts, not just outputs.
+3. **Explain the why** — Explain *why* things matter rather than prescribing rules. If you're writing ALWAYS or NEVER in caps, reframe with reasoning.
+4. **Look for repeated work** — If all test runs independently wrote similar helper scripts, bundle that script in `scripts/`.
+
+### The Iteration Loop
+
+1. Apply improvements to the skill
+2. Rerun all test cases into `iteration-<N+1>/`
+3. Launch viewer with `--previous-workspace` pointing at previous iteration
+4. Wait for user review
+5. Read new feedback, improve again, repeat
+
+Stop when: user is happy, feedback is all empty, or progress plateaus.
+
+---
+
+## Description Optimization (Automated)
+
+*New in v6.0 — automated trigger accuracy tuning via `run_loop.py`.*
+
+### Pipeline
+
+1. **Generate 20 trigger eval queries** — realistic, messy, human-like. Include casual speech, typos, abbreviations. Focus on edge cases, not clear-cut examples.
+2. **Review with user** — present via interactive HTML template (`assets/eval_review.html`). User toggles triggers, adds/removes queries, exports JSON.
+3. **Run optimization loop**:
+   ```bash
+   python -m scripts.run_loop \
+     --eval-set eval_set.json \
+     --skill-path /path/to/skill \
+     --model <model-id> \
+     --max-iterations 5 \
+     --verbose
+   ```
+   Splits 60/40 train/test, evaluates current description (3 runs per query for reliability), proposes improvements based on failures, iterates up to 5 times.
+4. **Apply result** — `best_description` is selected by test score (not train) to avoid overfitting.
+
+### Writing Good Eval Queries
+
+**Good** (realistic, specific, messy):
+> "ok so my boss just sent me this xlsx file (its in my downloads, called something like 'Q4 sales final FINAL v2.xlsx') and she wants me to add a column that shows the profit margin"
+
+**Bad** (generic, too clean):
+> "Format this data"
+
+---
+
+## Advanced: Blind Comparison
+
+*New in v6.0 — A/B testing between skill versions.*
+
+For rigorous comparison between two skill versions:
+
+1. **Comparator agent** (`agents/comparator.md`) — gives two outputs to an independent agent without revealing which is which. Generates a rubric, scores both, determines winner.
+2. **Analyzer agent** (`agents/analyzer.md`) — analyzes *why* the winner won. Surfaces patterns across benchmark results: non-discriminating assertions, high-variance evals, time/token tradeoffs.
+
+This is optional — most users won't need it. The human review loop is usually sufficient.
+
+---
+
+## Packaging
+
+*New in v6.0 — distributable `.skill` file packaging.*
+
+```bash
+python -m scripts.package_skill <path/to/skill-folder> [output-directory]
+```
+
+Validates the skill first, then creates a zip archive excluding `__pycache__`, `node_modules`, `evals/`, and `.DS_Store`.
+
+---
+
+## Platform-Specific Notes
+
+*New in v6.0 — adaptations for different environments.*
+
+### Claude Code
+Full workflow supported — subagents, eval viewer, description optimization, packaging.
+
+### Claude.ai
+- **No subagents** — run test cases yourself, one at a time. Skip baseline runs.
+- **No browser** — present results directly in conversation.
+- **Skip benchmarking** — it relies on baselines.
+- **Skip description optimization** — requires `claude` CLI.
+- **Packaging works** — `package_skill.py` runs anywhere with Python.
+
+### Cowork
+- **Full subagent workflow** — though you may need to run tests in series if timeouts occur.
+- **No browser** — use `--static <output_path>` for eval viewer, share the HTML file link.
+- **Generate viewer BEFORE self-evaluation** — get results in front of the human ASAP.
+- **Description optimization works** — uses `claude -p` via subprocess.
+
+---
+
 ## Degrees of Freedom
 
 Choose the right constraint level:
@@ -321,6 +473,58 @@ Output:
     - Add "Trigger with" to description (+3 pts)
     - Add ## Output section (+2 pts)
     - Add ## Prerequisites section (+2 pts)
+```
+
+### Eval-Driven Development (v6.0)
+
+```
+User: /skill-creator create a data-cleaning skill, then test it
+
+Creates skill, then:
+1. Spawns with-skill and baseline subagents on 3+ test cases
+2. Grades assertions, aggregates benchmark.json
+3. Launches eval viewer at localhost:8000
+4. User reviews outputs, submits feedback
+5. Iterates until all feedback is addressed
+```
+
+---
+
+## Skill File Structure (v6.0)
+
+```
+~/.claude/skills/skill-creator/
+├── SKILL.md                        # Core skill definition (510 lines)
+├── scripts/
+│   ├── validate-skill.py           # 100-point rubric grading
+│   ├── quick_validate.py           # Lightweight validation
+│   ├── aggregate_benchmark.py      # Benchmark stats aggregation
+│   ├── run_eval.py                 # Trigger accuracy testing
+│   ├── run_loop.py                 # Description optimization loop
+│   ├── improve_description.py      # LLM-powered description rewriting
+│   ├── generate_report.py          # HTML report generation
+│   ├── package_skill.py            # .skill zip packaging
+│   └── utils.py                    # Shared utilities
+├── references/
+│   ├── source-of-truth.md          # Canonical spec
+│   ├── frontmatter-spec.md         # Field reference
+│   ├── validation-rules.md         # 100-point rubric details
+│   ├── workflows.md                # Workflow patterns
+│   ├── output-patterns.md          # Output format catalog
+│   ├── anthropic-comparison.md     # Gap analysis
+│   ├── schemas.md                  # JSON schemas (evals, grading, benchmarks)
+│   └── advanced-eval-workflow.md   # Full eval, iteration, optimization details
+├── agents/
+│   ├── grader.md                   # Assertion evaluation agent
+│   ├── comparator.md               # Blind A/B comparison agent
+│   └── analyzer.md                 # Benchmark analysis agent
+├── eval-viewer/
+│   ├── generate_review.py          # Interactive review server
+│   └── viewer.html                 # HTML viewer (45KB)
+├── assets/
+│   └── eval_review.html            # Trigger eval set editor
+└── templates/
+    └── skill-template.md           # SKILL.md skeleton
 ```
 
 ---
