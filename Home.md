@@ -8,9 +8,9 @@ The largest open-source collection of AI coding assistant plugins and skills. Br
 
 | | |
 |---|---|
-| **340+** plugins | **1,900+** skills |
+| **343** plugins | **1,900+** skills |
 | **22** categories | **Cross-platform** compatible |
-| **1,550+** GitHub stars | **Open source** (MIT) |
+| **v4.17.0** current release | **Open source** (MIT) |
 
 ---
 
@@ -18,7 +18,7 @@ The largest open-source collection of AI coding assistant plugins and skills. Br
 
 ### Install the CLI
 ```bash
-npm install -g @intentsolutionsio/ccpi
+pnpm add -g @intentsolutionsio/ccpi
 ccpi search "your use case"
 ```
 See [Installation](Installation) for full setup.
@@ -38,12 +38,15 @@ Battle-tested guides for running AI coding assistants in production: [rate limit
 
 This wiki is the reference documentation for the [claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) repository. It covers:
 
-- **Getting started** — installation, first plugin, first skill
-- **User guides** — how skills work, browsing and installing, troubleshooting
-- **Builder reference** — the SKILL.md spec, plugin structure, validation, templates
-- **Production playbooks** — real-world operational guides
-- **Architecture** — how the repo, catalog system, and CI/CD pipeline work
-- **Contributing** — how to submit plugins and skills
+- **[Getting started](Installation)** — installation, first plugin, first skill
+- **[User guides](How-Skills-Work)** — how skills work, browsing and installing, troubleshooting
+- **[Builder reference](Plugin-Structure)** — the SKILL.md spec, plugin structure, validation, templates
+- **[Inventory](Plugin-Inventory)** — full catalog of all 343 plugins and 1,900+ skills
+- **[Production playbooks](Playbook-Index)** — real-world operational guides
+- **[Learning Lab](Learning-Lab)** — interactive tutorials from Jupyter notebooks
+- **[Architecture](Repository-Structure)** — how the repo, catalog system, and CI/CD pipeline work
+- **[Contributing](Contributing)** — how to submit plugins and skills
+- **[Reference](FAQ)** — FAQ, glossary, security policy, changelog
 
 For browsing and installing skills, visit [tonsofskills.com](https://tonsofskills.com).
 For code and contributions, visit the [GitHub repo](https://github.com/jeremylongshore/claude-code-plugins-plus-skills).

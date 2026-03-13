@@ -61,6 +61,10 @@
 - [External Plugin Sync](External-Plugin-Sync)
 - [Quality Standards](Quality-Standards)
 
+### Inventory
+- [Plugin Inventory](Plugin-Inventory)
+- [Skill Inventory](Skill-Inventory)
+
 ### Reference
 - [FAQ](FAQ)
 - [Security Policy](Security)
