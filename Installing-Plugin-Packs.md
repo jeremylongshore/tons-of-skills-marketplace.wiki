@@ -99,6 +99,6 @@ Or via Claude:
 ## Next Steps
 
 - [Cowork Bundles](Cowork-Bundles) -- download zip archives for offline use
-- [Browsing the Marketplace](Browsing-the-Marketplace) -- explore all 343 plugins
+- [Browsing the Marketplace](Browsing-the-Marketplace) -- explore all 427 plugins
 - [Installation](Installation) -- initial setup guide
 - [CLI Quick Reference](CLI-Quick-Reference) -- all ccpi commands

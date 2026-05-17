@@ -1,6 +1,6 @@
 # Plugin Inventory
 
-**340 plugins** across 26 categories, 267 plugins with embedded skills. Marketplace version 1.6.0.
+**340 plugins** across 18 categories, 267 plugins with embedded skills. Marketplace version 1.6.0.
 
 Browse online: [https://tonsofskills.com/explore](https://tonsofskills.com/explore)
 

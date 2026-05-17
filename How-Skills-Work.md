@@ -8,7 +8,7 @@ A technical guide to Claude Code Agent Skills -- how they are discovered, activa
 
 Agent Skills are `SKILL.md` files that teach Claude Code **when** and **how** to perform specific tasks. Each skill is a Markdown file with YAML frontmatter metadata and a structured body of instructions.
 
-Skills are the primary extension point for Claude Code. The marketplace contains 1,900+ validated skills across 22 categories.
+Skills are the primary extension point for Claude Code. The marketplace contains 2,747 validated skills across 18 categories.
 
 ---
 
@@ -118,7 +118,7 @@ license: MIT
 | `argument-hint` | Autocomplete hint | `"<file-path>"` |
 | `hooks` | Lifecycle hooks | `{}` |
 | `compatibility` | Environment requirements | `"Node.js >= 18"` |
-| `compatible-with` | Platform compatibility | `claude-code, cursor` |
+| `compatibility` | Platform compatibility (free-text) | `Designed for Claude Code` |
 | `tags` | Discovery tags | `[devops, ci]` |
 
 ---
@@ -159,7 +159,7 @@ Use `${CLAUDE_SKILL_DIR}` to reference files relative to the skill's directory. 
 See `${CLAUDE_SKILL_DIR}/references/implementation.md` for details.
 ```
 
-This variable replaced the deprecated `{baseDir}` syntax. All 1,900+ skills in the marketplace use the current variable.
+This variable replaced the deprecated `{baseDir}` syntax. All 2,747 skills in the marketplace use the current variable.
 
 ---
 

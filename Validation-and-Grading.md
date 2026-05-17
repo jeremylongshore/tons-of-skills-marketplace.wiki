@@ -56,7 +56,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/validate-skill.py --grade path/to/SKILL.md
 
 - `name` is kebab-case, 1-64 characters, matches directory name
 - `description` is present, 1-1024 characters, third person voice
-- `allowed-tools` is a CSV string with scoped Bash (no bare `Bash`)
+- `allowed-tools` is a CSV string OR YAML list with scoped Bash (no bare `Bash`)
 - `version`, `author`, `license` are top-level (not nested in `metadata:`)
 - No invalid or unknown fields
 

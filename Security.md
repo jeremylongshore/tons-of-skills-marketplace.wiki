@@ -1,6 +1,6 @@
 # Security
 
-The [claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) marketplace implements multiple layers of security across 340+ plugins and 1,900+ skills. This page summarizes the security philosophy, verification process, threat model, and best practices for plugin developers.
+The [claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) marketplace implements multiple layers of security across 427+ plugins and 2,747 skills. This page summarizes the security philosophy, verification process, threat model, and best practices for plugin developers.
 
 ---
 

@@ -6,7 +6,7 @@ Find and explore plugins and skills at [tonsofskills.com](https://tonsofskills.c
 
 ## Overview
 
-The marketplace website is the visual frontend for the catalog. It provides browsable pages for all 343 plugins and 1,900+ skills, organized into 22 categories.
+The marketplace website is the visual frontend for the catalog. It provides browsable pages for all 427 plugins and 2,747 skills, organized into 18 categories.
 
 The site is built with Astro 5 and deployed to GitHub Pages. Data comes from `marketplace.extended.json`, the source of truth for all plugin metadata.
 
@@ -14,7 +14,7 @@ The site is built with Astro 5 and deployed to GitHub Pages. Data comes from `ma
 
 ## Browse by Category
 
-The marketplace organizes plugins into 22 categories:
+The marketplace organizes plugins into 18 categories:
 
 Explore the full category list at [tonsofskills.com/explore](https://tonsofskills.com/explore). Categories span development workflows (DevOps, Testing, Security), languages and frameworks (Python, TypeScript, Go), platforms (AWS, GCP, Firebase), and specialized domains (AI/ML, Data Engineering, Mobile).
 

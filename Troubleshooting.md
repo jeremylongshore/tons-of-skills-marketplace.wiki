@@ -151,7 +151,7 @@ Common issues and how to fix them.
 | Error | Fix |
 |-------|-----|
 | "Name must be kebab-case" | Rename to lowercase-with-hyphens |
-| "Missing required field" | Add all 6 required frontmatter fields |
+| "Missing required field" | Add all 8 required marketplace-tier frontmatter fields |
 | "Bash must be scoped" | Change `Bash` to `Bash(git:*)` or similar |
 | "Version must be SemVer" | Use `x.y.z` format (e.g., `1.0.0`) |
 | "Body exceeds 500 lines" | Move content to `references/` directory |

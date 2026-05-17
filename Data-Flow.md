@@ -43,7 +43,7 @@ When the marketplace site is built (`npm run build` inside `marketplace/`), a se
 
 ### Skill Discovery (Stage 1 Detail)
 
-The `discover-skills.mjs` script walks every directory under `plugins/`, looking for `SKILL.md` files. It extracts frontmatter (name, description, category, tags) and content, then writes JSON data files that Astro pages consume during the build. This is how the 343 plugins and 1,900+ skills are indexed without manual catalog maintenance for skill-level data.
+The `discover-skills.mjs` script walks every directory under `plugins/`, looking for `SKILL.md` files. It extracts frontmatter (name, description, category, tags) and content, then writes JSON data files that Astro pages consume during the build. This is how the 427 plugins and 2,747 skills are indexed without manual catalog maintenance for skill-level data.
 
 ### Cowork Zip Generation (Stage 4 Detail)
 

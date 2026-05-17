@@ -147,7 +147,7 @@ Every skill is scored on a 100-point scale across multiple categories.
 
 ### "Missing required field"
 
-Add all 6 required fields: `name`, `description`, `allowed-tools`, `version`, `author`, `license`.
+Add all 8 required marketplace-tier fields: `name`, `description`, `allowed-tools`, `version`, `author`, `license`, `compatibility`, `tags`.
 
 ### "allowed-tools must be CSV string"
 

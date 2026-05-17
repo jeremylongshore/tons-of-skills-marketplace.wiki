@@ -3,7 +3,7 @@
 Claude Code skills are markdown files (SKILL.md) that Claude loads as persistent context, giving it specialized domain expertise and tool access.
 
 - **Global skills** — installed at `~/.claude/skills/` and available in every project
-- **Plugin-embedded skills** — bundled with plugins in this repo (1,900+ skills)
+- **Plugin-embedded skills** — bundled with plugins in this repo (2,747 skills)
 
 Browse skills online: [https://tonsofskills.com/skills](https://tonsofskills.com/skills)
 

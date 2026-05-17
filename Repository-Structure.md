@@ -1,6 +1,6 @@
 # Repository Structure
 
-The [claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) monorepo (v4.17.0) houses 343 plugins delivering 1,900+ skills, a marketplace website, a CLI, and supporting tooling. The project uses **pnpm workspaces** for package management everywhere except the marketplace site, which uses npm.
+The [claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) monorepo (v4.30.0) houses 427 plugins delivering 2,747 skills, a marketplace website, a CLI, and supporting tooling. The project uses **pnpm workspaces** for package management everywhere except the marketplace site, which uses npm.
 
 ## Top-Level Directory Tree
 

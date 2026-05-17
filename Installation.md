@@ -49,7 +49,7 @@ You should see the current version printed to the terminal.
 
 ## Step 2: Add the Marketplace
 
-Connect the marketplace so `ccpi` can discover all 343 plugins and 1,900+ skills:
+Connect the marketplace so `ccpi` can discover all 427 plugins and 2,747 skills:
 
 ```bash
 /plugin marketplace add jeremylongshore/claude-code-plugins

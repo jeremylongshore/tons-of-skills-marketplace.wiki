@@ -35,7 +35,7 @@ These fields are optional per the open standard but **scored by the marketplace 
 
 ### `allowed-tools`
 
-- **Type:** CSV string (not a YAML array)
+- **Type:** CSV string OR YAML list (both valid per schema 3.6.0)
 - **Purpose:** Declares the security boundary -- which tools the skill may use
 - **Always scope Bash:** Use `Bash(git:*)`, `Bash(npm:*)` instead of bare `Bash`
 - See [Tool Permissions Guide](Tool-Permissions-Guide) for the full list and best practices
@@ -55,7 +55,11 @@ These fields are optional per the open standard but **scored by the marketplace 
 - **Type:** string
 - **Format:** SPDX identifier -- `MIT`, `Apache-2.0`
 
-### `compatible-with`
+### `compatibility` (replaces deprecated `compatible-with`)
+
+> **Note:** `compatible-with` was deprecated in schema 3.4.0. Use `compatibility` (free-text per agentskills.io spec) instead. Migration script: `python3 scripts/batch-remediate.py --migrate-compatible-with`.
+
+### `compatible-with` (deprecated)
 
 - **Type:** string (comma-separated)
 - **Valid platforms:** `claude-code`, `codex`, `openclaw`, `cursor`, `aider`, `continue`, `windsurf`
@@ -174,7 +178,7 @@ tags: [devops, automation]
 | `disable-model-invocation: true` + `user-invocable: false` | Skill is unreachable | Use one or the other, not both |
 | Bare `Bash` in `allowed-tools` | Security risk | Scope it: `Bash(git:*)`, `Bash(npm:*)` |
 | Hardcoded model IDs | Breaks on deprecation | Use `inherit`, `sonnet`, `opus`, `haiku` |
-| `allowed-tools` as YAML array | Parse error | Must be a CSV string |
+| `allowed-tools` as YAML list | Valid (schema 3.6.0+) | Both CSV string and YAML list accepted |
 | Fields nested under `metadata:` | Marketplace validator misses them | Keep `version`, `author`, `license`, `tags` at top level |
 
 ---

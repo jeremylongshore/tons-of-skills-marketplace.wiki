@@ -21,15 +21,15 @@ This is useful for:
 
 ### Individual Plugin Zips
 
-Each of the 343 plugins is available as a standalone zip file. Download just the plugins you need.
+Each of the 427 plugins is available as a standalone zip file. Download just the plugins you need.
 
 ### Category Bundles
 
-All plugins in a category (e.g., Security, DevOps, AI/ML) packaged into a single zip. There are 22 category bundles matching the 22 marketplace categories.
+All plugins in a category (e.g., Security, DevOps, AI/ML) packaged into a single zip. There are 18 category bundles matching the 18 marketplace categories.
 
 ### Mega-Zip
 
-The entire marketplace in one archive. Contains all 343 plugins and 1,900+ skills.
+The entire marketplace in one archive. Contains all 427 plugins and 2,747 skills.
 
 ---
 

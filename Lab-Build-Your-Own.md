@@ -28,7 +28,7 @@ Before writing anything, answer these questions:
 
 ### Step 2: Write the Frontmatter
 
-Use the 6 required fields. Keep `allowed-tools` as a quoted CSV string and scope any Bash access.
+Use the 8 required marketplace-tier fields (name, description, allowed-tools, version, author, license, compatibility, tags). `allowed-tools` accepts CSV string OR YAML list (both valid). Always scope Bash access.
 
 ```yaml
 ---
@@ -43,7 +43,7 @@ author: Your Name <you@example.com>
 license: MIT
 model: sonnet
 tags: [testing, tdd, coverage, productivity]
-compatible-with: claude-code
+compatibility: Designed for Claude Code
 ---
 ```
 
@@ -98,7 +98,7 @@ with stubs for add(), subtract(), multiply().
 Run your skill through the validation checks before saving:
 
 - Name is kebab-case (`^[a-z0-9-]+$`)
-- All 6 required frontmatter fields present
+- All 8 required marketplace-tier frontmatter fields present (name, description, allowed-tools, version, author, license, compatibility, tags)
 - `allowed-tools` is CSV, Bash is scoped
 - Version is SemVer (3 parts)
 - All 7 required body sections present
@@ -177,7 +177,7 @@ Required fields: `name`, `version`, `description`, `author`, `license`, `keyword
 
 ### Step 4: Write Skills
 
-Each skill in `skills/` follows the same SKILL.md format covered in Part 1. The `security-checker` skill might scan for OWASP Top 10 vulnerabilities; the `style-analyzer` skill might check against PEP 8 or ESLint rules. Both need their own frontmatter with 6 required fields and body with 7 required sections.
+Each skill in `skills/` follows the same SKILL.md format covered in Part 1. The `security-checker` skill might scan for OWASP Top 10 vulnerabilities; the `style-analyzer` skill might check against PEP 8 or ESLint rules. Both need their own frontmatter with 8 required marketplace-tier fields and body with 7 required sections.
 
 ### Step 5: Write the Command
 

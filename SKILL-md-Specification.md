@@ -1,6 +1,6 @@
 # SKILL.md Specification
 
-The Intent Solutions Skill Standard — the method used to build all 1,900+ skills in the [tonsofskills.com](https://tonsofskills.com) marketplace.
+The Intent Solutions Skill Standard — the method used to build all 2,747 skills in the [tonsofskills.com](https://tonsofskills.com) marketplace.
 
 This specification synthesizes:
 - **[AgentSkills.io](https://agentskills.io)** open standard (required/optional fields)
@@ -94,11 +94,11 @@ These are optional per the open standard but **scored by the marketplace 100-poi
 | `version` | string | Semver: `1.0.0` |
 | `author` | string | `Name <email>` format |
 | `license` | string | SPDX identifier: `MIT`, `Apache-2.0` |
-| `allowed-tools` | CSV string | Comma-separated tool list. **Always scope Bash**: `Bash(git:*)`, `Bash(npm:*)` |
-| `compatible-with` | string | Platforms: `claude-code, codex, openclaw, cursor, aider, continue, windsurf` |
+| `allowed-tools` | string OR list | CSV string OR YAML list. Both valid as of schema 3.6.0. **Always scope Bash**: `Bash(git:*)`, `Bash(npm:*)` |
+| `compatibility` | string | Free-text platform compatibility per agentskills.io spec. Example: `Designed for Claude Code`. (Older `compatible-with` is deprecated as of schema 3.4.0 — use the migration script to update.) |
 | `tags` | array | Discovery tags: `[devops, ci, deployment]` |
 
-**`allowed-tools`** — Must be a CSV string, not a YAML array. **Never use bare `Bash`** — always scope it:
+**`allowed-tools`** — Either a CSV string OR a YAML list. Both are valid (CSV is older, YAML list is the spec-compliant modern form per schema 3.6.0). The validator accepts either. **Never use bare `Bash`** — always scope it:
 
 ```yaml
 # Good
@@ -162,7 +162,7 @@ tags: [devops, automation]
 - `disable-model-invocation: true` + `user-invocable: false` = unreachable skill
 - Unscoped `Bash` is a security risk. Always scope: `Bash(git:*)`, `Bash(npm:*)`
 - Hardcoded model IDs break on deprecation. Use `inherit`, `sonnet`, `opus`, `haiku`
-- `allowed-tools` must be a CSV string — YAML arrays cause parse errors
+- `allowed-tools` may be CSV string OR YAML list (both valid as of schema 3.6.0)
 - `version`, `author`, `license`, `tags`, `compatible-with` must be TOP-LEVEL, not nested under `metadata:`
 
 ---

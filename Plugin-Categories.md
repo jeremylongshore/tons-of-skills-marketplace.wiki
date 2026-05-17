@@ -1,6 +1,6 @@
 # Plugin Categories
 
-Browse all 343 plugins across 26 categories. Full catalog: [Plugin-Inventory](Plugin-Inventory) | [Explore online](https://tonsofskills.com/explore)
+Browse all 427 plugins across 18 categories. Full catalog: [Plugin-Inventory](Plugin-Inventory) | [Explore online](https://tonsofskills.com/explore)
 
 ## Summary
 

@@ -58,7 +58,7 @@ The trigger phrases are what allow Claude to auto-activate the skill based on us
 
 #### 3. `allowed-tools` (String, CSV)
 
-Must be a quoted CSV string -- not a YAML array. Bash must always be scoped.
+Either a CSV string OR a YAML list (both valid per schema 3.6.0). Bash must always be scoped.
 
 ```yaml
 allowed-tools: "Read,Write,Grep,Bash(git:*)"   # correct
@@ -101,7 +101,7 @@ license: Apache-2.0
 | `argument-hint` | String | Autocomplete hint (e.g., `"<file-path>"`) |
 | `hooks` | Object | Lifecycle hooks (e.g., `pre-tool-call`) |
 | `compatibility` | String | Environment requirements (e.g., `"Node.js >= 18"`) |
-| `compatible-with` | String | Platform targets: `claude-code`, `cursor`, `windsurf`, `cline` |
+| `compatibility` | String | Free-text platform compatibility (e.g., `Designed for Claude Code`). Replaces deprecated `compatible-with` as of schema 3.4.0. |
 | `tags` | Array | Discovery tags for categorization |
 
 ### Common Tool Authorization Patterns
@@ -248,10 +248,10 @@ Output: `feat(auth): add login endpoint with JWT validation`
 
 ## Key Takeaways
 
-1. **6 required frontmatter fields**: name, description, allowed-tools, version, author, license
+1. **8 required marketplace-tier frontmatter fields**: name, description, allowed-tools, version, author, license, compatibility, tags
 2. **7 required body sections**: Overview, Prerequisites, Instructions, Output, Error Handling, Examples, Resources
 3. **Bash must be scoped**: `Bash(git:*)` or `Bash(npm:*)`, never bare `Bash`
-4. **CSV for tools**: quoted string, not YAML array
+4. **Allowed-tools**: CSV string OR YAML list (both valid per schema 3.6.0)
 5. **Keep it lean**: target 150 lines, overflow to `references/` (PDA pattern)
 6. **Portable paths**: always `${CLAUDE_SKILL_DIR}`, never absolute paths
 

@@ -118,7 +118,7 @@ The marketplace organizes everything in a clear hierarchy:
 
 | Level | What | Contains |
 |-------|------|----------|
-| **Marketplace** | The full collection | 343 plugins, 1,900+ skills |
+| **Marketplace** | The full collection | 427 plugins, 2,747 skills |
 | **Plugin** | An installable package | Skills, commands, agents, docs |
 | **Skill** | A single capability | SKILL.md with frontmatter + instructions |
 | **Command** | A slash-command shortcut | Quick access to skill functionality |

@@ -4,7 +4,7 @@
 
 ### What is Claude Code Plugins Plus Skills?
 
-Claude Code Plugins Plus Skills is the largest open-source marketplace for Claude Code plugins and agent skills. It provides 343 plugins and 1,900+ skills across 22 categories, all installable via the `ccpi` CLI or manual copy. The project is at version 4.17.0.
+Claude Code Plugins Plus Skills is the largest open-source marketplace for Claude Code plugins and agent skills. It provides 427 plugins and 2,747 skills across 18 categories, all installable via the `ccpi` CLI or manual copy. The project is at version 4.30.0.
 
 - Repository: [github.com/jeremylongshore/claude-code-plugins-plus-skills](https://github.com/jeremylongshore/claude-code-plugins-plus-skills)
 - Website: [tonsofskills.com](https://tonsofskills.com)
@@ -49,11 +49,11 @@ Claude matches user intent against the `description` field in each skill's front
 
 ### What is the SKILL.md specification?
 
-SKILL.md is the standard format for defining agent skills. It consists of YAML frontmatter (6 required fields: `name`, `description`, `allowed-tools`, `version`, `author`, `license`) and a Markdown body (7 required sections: Overview, Prerequisites, Instructions, Output, Error Handling, Examples, Resources). See [SKILL-md-Specification](SKILL-md-Specification) and [Lab-Architecture](Lab-Architecture).
+SKILL.md is the standard format for defining agent skills. It consists of YAML frontmatter (8 required marketplace-tier fields: `name`, `description`, `allowed-tools`, `version`, `author`, `license`, `compatibility`, `tags`) and a Markdown body (7 required sections: Overview, Prerequisites, Instructions, Output, Error Handling, Examples, Resources). See [SKILL-md-Specification](SKILL-md-Specification) and [Lab-Architecture](Lab-Architecture).
 
 ### What tools can a skill use?
 
-Skills declare their tools in the `allowed-tools` frontmatter field as a CSV string. Common tools include `Read`, `Write`, `Edit`, `Grep`, `Glob`, `WebFetch`, `WebSearch`, and `Task`. Bash access must always be scoped to a namespace: `Bash(git:*)`, `Bash(npm:*)`, etc. Bare `Bash` is never allowed. See [Lab-Architecture](Lab-Architecture).
+Skills declare their tools in the `allowed-tools` frontmatter field as a CSV string OR YAML list (both are valid per schema 3.6.0). Common tools include `Read`, `Write`, `Edit`, `Grep`, `Glob`, `WebFetch`, `WebSearch`, and `Task`. Bash access must always be scoped to a namespace: `Bash(git:*)`, `Bash(npm:*)`, etc. Bare `Bash` is never allowed. See [Lab-Architecture](Lab-Architecture).
 
 ---
 
@@ -62,7 +62,7 @@ Skills declare their tools in the `allowed-tools` frontmatter field as a CSV str
 ### How do I create my own skill?
 
 1. Plan: identify what, when, inputs, outputs, and tools
-2. Write frontmatter with 6 required fields
+2. Write frontmatter with 8 required fields (marketplace tier)
 3. Write body with 7 required sections
 4. Validate against the grading rubric
 5. Save to `.claude/skills/<name>/SKILL.md`

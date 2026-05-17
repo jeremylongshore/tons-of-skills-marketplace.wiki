@@ -8,9 +8,9 @@ The largest open-source collection of AI coding assistant plugins and skills. Br
 
 | | |
 |---|---|
-| **343** plugins | **1,900+** skills |
+| **343** plugins | **2,747** skills |
 | **22** categories | **Cross-platform** compatible |
-| **v4.17.0** current release | **Open source** (MIT) |
+| **v4.30.0** current release | **Open source** (MIT) |
 
 ---
 
@@ -41,7 +41,7 @@ This wiki is the reference documentation for the [claude-code-plugins-plus-skill
 - **[Getting started](Installation)** — installation, first plugin, first skill
 - **[User guides](How-Skills-Work)** — how skills work, browsing and installing, troubleshooting
 - **[Builder reference](Plugin-Structure)** — the SKILL.md spec, plugin structure, validation, templates
-- **[Inventory](Plugin-Inventory)** — full catalog of all 343 plugins and 1,900+ skills
+- **[Inventory](Plugin-Inventory)** — full catalog of all 427 plugins and 2,747 skills
 - **[Production playbooks](Playbook-Index)** — real-world operational guides
 - **[Learning Lab](Learning-Lab)** — interactive tutorials from Jupyter notebooks
 - **[Architecture](Repository-Structure)** — how the repo, catalog system, and CI/CD pipeline work
